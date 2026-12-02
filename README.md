@@ -8,11 +8,39 @@ Calculate the area inside of any [GeoJSON](http://geojson.org/) geometry.
 
 ## example
 
+Each position is a longitude and latitude in degrees. A Polygon contains
+an array of rings, and each ring repeats its first position at the end.
+
 ```js
 var geojsonArea = require('@mapbox/geojson-area');
 
-var area = geojsonArea.geometry(obj);
+var square = {
+    type: 'Polygon',
+    coordinates: [
+        [[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]
+    ]
+};
+var area = geojsonArea.geometry(square); // square meters
 ```
+
+### Area shared by two polygons
+
+First find their intersection, then pass its geometry to `geometry()`.
+This example uses the square above and Turf's `@turf/intersect` and
+`@turf/helpers` packages.
+
+```js
+var intersect = require('@turf/intersect').intersect;
+var helpers = require('@turf/helpers');
+
+var other = helpers.polygon([[[1, 0], [3, 0], [3, 1], [1, 1], [1, 0]]]);
+var polygons = helpers.featureCollection([helpers.feature(square), other]);
+var overlap = intersect(polygons);
+var overlapArea = overlap ? geojsonArea.geometry(overlap.geometry) : 0;
+```
+
+The shared region in this example covers about 12,391,399,902 square meters.
+Disjoint polygons give an area of zero.
 
 ## api
 
