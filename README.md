@@ -23,25 +23,6 @@ var square = {
 var area = geojsonArea.geometry(square); // square meters
 ```
 
-### Area shared by two polygons
-
-First find their intersection, then pass its geometry to `geometry()`.
-This example uses the square above and Turf's `@turf/intersect` and
-`@turf/helpers` packages.
-
-```js
-var intersect = require('@turf/intersect').intersect;
-var helpers = require('@turf/helpers');
-
-var other = helpers.polygon([[[1, 0], [3, 0], [3, 1], [1, 1], [1, 0]]]);
-var polygons = helpers.featureCollection([helpers.feature(square), other]);
-var overlap = intersect(polygons);
-var overlapArea = overlap ? geojsonArea.geometry(overlap.geometry) : 0;
-```
-
-The shared region in this example covers about 12,391,399,902 square meters.
-Disjoint polygons give an area of zero.
-
 ## api
 
 ### `geojsonArea.geometry(obj)`
