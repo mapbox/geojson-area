@@ -8,10 +8,19 @@ Calculate the area inside of any [GeoJSON](http://geojson.org/) geometry.
 
 ## example
 
+Each position is a longitude and latitude in degrees. A Polygon contains
+an array of rings, and each ring repeats its first position at the end.
+
 ```js
 var geojsonArea = require('@mapbox/geojson-area');
 
-var area = geojsonArea.geometry(obj);
+var square = {
+    type: 'Polygon',
+    coordinates: [
+        [[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]
+    ]
+};
+var area = geojsonArea.geometry(square); // square meters
 ```
 
 ## api
