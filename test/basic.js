@@ -62,3 +62,12 @@ test('geojson area', function(t) {
     });
     t.end();
 });
+
+test('moving a narrow rectangle east preserves its area', function(t) {
+    var width = Math.pow(2, -20);
+    function rectangle(west) {
+        return [[west, 0], [west + width, 0], [west + width, 1], [west, 1], [west, 0]];
+    }
+    closeTo(t, gjArea.ring(rectangle(170)), gjArea.ring(rectangle(0)));
+    t.end();
+});
