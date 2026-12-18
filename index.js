@@ -75,7 +75,7 @@ function ringArea(coords) {
             p1 = coords[lowerIndex];
             p2 = coords[middleIndex];
             p3 = coords[upperIndex];
-            area += ( rad(p3[0]) - rad(p1[0]) ) * Math.sin( rad(p2[1]));
+            area += rad(p3[0] - p1[0]) * Math.sin(rad(p2[1]));
         }
 
         area = area * wgs84.RADIUS * wgs84.RADIUS / 2;
